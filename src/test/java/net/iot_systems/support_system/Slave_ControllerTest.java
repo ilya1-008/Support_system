@@ -18,7 +18,7 @@ class Slave_ControllerTest {
     @Test
     void getTicket() {
         String[] ticket2 = tck.GetText();
-        assertEquals("Не работает автозапуск дизельного генератора", Arrays.toString(ticket2));
+        assertEquals("[Не работает автозапуск дизельного генератора;;;USER]", Arrays.toString(ticket2));
     }
 
 
