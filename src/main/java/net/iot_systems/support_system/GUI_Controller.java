@@ -2,13 +2,14 @@ package net.iot_systems.support_system;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import javafx.scene.control.Button;
-import javafx.scene.control.ListView;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
+import javafx.scene.layout.HBox;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
 import javafx.stage.Modality;
@@ -47,6 +48,25 @@ public class GUI_Controller {
     Text temp_txt;
     @FXML
     public void initialize() throws SQLException {
+        TicketsList.setCellFactory(lv -> new ListCell<Ticket>() {
+
+            @Override
+            protected void updateItem(Ticket item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setGraphic(null);
+                    setText(null);
+                    return;
+                }
+                Label id = new Label("Тикет #" + item.GetId());
+                Label pr = new Label("Приоритет: " + item.GetPriority());
+                Label cl = new Label(item.GetStatus() ? "Открыт" : "Закрыт");
+                HBox box = new HBox(10, id, pr, cl);
+                box.setAlignment(Pos.CENTER_LEFT);
+                setGraphic(box);
+                setText(null);
+            }
+        });
         TicketsList.getSelectionModel().selectedItemProperty().addListener(
                 (obs, old, selected) -> {
                     if (selected != null) {
