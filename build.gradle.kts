@@ -4,7 +4,7 @@ plugins {
 
     id("org.javamodularity.moduleplugin") version "1.8.15"
     id("org.openjfx.javafxplugin") version "0.0.13"
-    id("org.beryx.jlink") version "2.25.0"
+    id("com.gradleup.shadow") version "8.3.6"
 }
 
 group = "net.IOT_systems"
@@ -77,21 +77,22 @@ tasks.withType<Test> {
     }
 }
 
-jlink {
-    options = listOf(
-        "--strip-debug",
-        "--compress", "2",
-        "--no-header-files",
-        "--no-man-pages"
-    )
+tasks.shadowJar {
+    archiveClassifier.set("all")
 
-    launcher {
-        name = "Support_system"
-        noConsole = true
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    mergeServiceFiles()
+
+    filesNotMatching("META-INF/services/**") {
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     }
 
-    jpackage {
-        imageName = "Support_system"
-        appVersion = "1.1"
+    manifest {
+        attributes["Main-Class"] =
+            "net.iot_systems.support_system.Launcher"
     }
+
+    exclude("module-info.class")
+    exclude("META-INF/versions/**/module-info.class")
+    exclude("META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA")
 }
